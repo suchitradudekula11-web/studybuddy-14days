@@ -3,6 +3,7 @@ from studybuddy.llm import get_llm
 
 question = "Explain what an LLM is in 3 short lines."
 
+
 # 1. Patient Teacher
 llm = get_llm(temperature=0.3)
 
@@ -31,7 +32,7 @@ print(reply.content)
 llm = get_llm(temperature=0.3)
 
 reply = llm.invoke([
-    ("system", "You are a friendly person. Explain everything using cricket examples."),
+    ("system", "You are a friendly person. Explain using cricket examples."),
     ("human", question)
 ])
 
