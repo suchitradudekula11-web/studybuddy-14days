@@ -1,23 +1,32 @@
-# Day 02 - LLM Experiments
+# Day 02 – Understanding LLMs
 
-## Objective
-To create and run an LLM application using Python, LangChain and Groq.
+## What I Learned
+- Learned what Large Language Models (LLMs) are.
+- Learned how system prompts control the personality and behavior of an LLM.
+- Explored temperature settings and their effect on responses.
 
-## Work Completed
-- Created a virtual environment.
-- Installed required packages.
-- Connected to Groq API.
-- Created get_llm() function.
-- Executed the LLM application successfully.
+## Experiments Performed
 
-## System Message Experiments
-1. Patient Teacher - Beginner-friendly explanation.
-2. Strict Examiner - Formal and technical explanation.
-3. Cricket Friend - Explanation using cricket examples.
+### 1. Patient Teacher
+Used a system prompt to make the LLM explain concepts in a beginner-friendly way.
 
-## Temperature Experiments
-- Temperature 0: More focused and predictable responses.
-- Temperature 1: More variation in responses.
+### 2. Strict Examiner
+Used a formal system prompt to get clear and professional explanations.
 
-## Learning Outcome
-Learned how system messages and temperature affect LLM responses.
+### 3. Cricket Friend
+Used cricket examples to explain LLM concepts in a friendly way.
+
+### 4. Temperature 0
+Tested the model with temperature 0 to observe more consistent responses.
+
+### 5. Temperature 1
+Tested the model with temperature 1 to observe more varied responses.
+
+## Key Takeaways
+- System prompts influence the style and tone of responses.
+- Temperature controls the randomness of generated responses.
+- The same question can produce different explanations depending on the system prompt.
+
+## Files
+- `daily/day02.py` – Python experiments.
+- `studybuddy/llm.py` – LLM configuration.
