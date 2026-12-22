@@ -1,32 +1,41 @@
 # Day 02 – Understanding LLMs
 
+## Objective
+Understand Large Language Models (LLMs), system prompts, and temperature settings using Python, LangChain, and Groq.
+
 ## What I Learned
-- Learned what Large Language Models (LLMs) are.
-- Learned how system prompts control the personality and behavior of an LLM.
-- Explored temperature settings and their effect on responses.
 
-## Experiments Performed
+- Understood what Large Language Models (LLMs) are.
+- Learned how system prompts influence an LLM's responses.
+- Explored different AI personalities using system prompts.
+- Learned how temperature controls response variability.
+- Compared responses at temperature 0 and temperature 1.
 
-### 1. Patient Teacher
-Used a system prompt to make the LLM explain concepts in a beginner-friendly way.
+## Experiments Completed
 
-### 2. Strict Examiner
-Used a formal system prompt to get clear and professional explanations.
+1. Patient Teacher – Explained LLMs in beginner-friendly language.
+2. Strict Examiner – Explained LLMs in a formal style.
+3. Cricket Friend – Explained LLMs using cricket examples.
+4. Temperature 0 – Tested responses with low randomness.
+5. Temperature 1 – Tested responses with higher randomness.
 
-### 3. Cricket Friend
-Used cricket examples to explain LLM concepts in a friendly way.
+## Files Created
 
-### 4. Temperature 0
-Tested the model with temperature 0 to observe more consistent responses.
+- `daily/day02.py` – Python code for the LLM experiments.
+- `studybuddy/llm.py` – Reusable Groq LLM configuration.
 
-### 5. Temperature 1
-Tested the model with temperature 1 to observe more varied responses.
+## Technologies Used
 
-## Key Takeaways
-- System prompts influence the style and tone of responses.
-- Temperature controls the randomness of generated responses.
-- The same question can produce different explanations depending on the system prompt.
+- Python
+- LangChain
+- Groq API
+- VS Code
+- Git and GitHub
 
-## Files
-- `daily/day02.py` – Python experiments.
-- `studybuddy/llm.py` – LLM configuration.
+## Key Takeaway
+
+System prompts control the behaviour and communication style of an LLM, while temperature influences the variability of its responses.
+
+## Day 02 Status
+
+Completed the LLM experiments and documented the learning outcomes.
