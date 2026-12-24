@@ -1,54 +1,62 @@
 
-# Day 04 - Explain Chain and Study Chain
+# Day 04 - Building AI Workflows Using LangChain
 
-## 🎯 Challenge
+## Objective
+Learn how to build multi-step AI workflows using
+LangChain Expression Language (LCEL).
 
-Built an Explain Chain that explains topics according
-to the learner's level: School, College, or Professional.
+## Concepts Learned
 
-Built a Study Chain that converts the explanation
-into three short revision points.
+### 1. Prompt Templates
+- Learned to create reusable prompts.
+- Used variables such as {topic} and {level}.
+- Used ChatPromptTemplate.
 
-## 🧱 Project Task
+### 2. LCEL
+- Learned how to connect components using the pipe operator (|).
+- Connected prompt templates, LLMs and output parsers.
 
-Created `studybuddy/chains.py`.
+### 3. Output Parser
+- Used StrOutputParser().
+- Converted AI messages into plain text.
 
-Implemented:
-- explain_chain
-- study_chain
-- ChatPromptTemplate
-- StrOutputParser
-- RunnableLambda
-- Batch processing using .batch()
+### 4. AI Workflows
+- Understood how multiple chains work together.
+- Learned the difference between workflows and agents.
 
-## 🧪 Topics Tested
+### 5. Batch Processing
+- Learned how to process multiple inputs using .batch().
+- Tested multiple topics using the same workflow.
 
-1. Machine Learning
-2. Data Science
-3. Artificial Intelligence
+## Project Built: AI Study Assistant
 
-## 🔄 Workflow
+Created a two-step AI workflow.
 
-Topic + Learning Level
-        |
-        v
-Explain Chain
-        |
-        v
-Generated Explanation
-        |
-        v
-Revision Prompt
-        |
-        v
-Three Revision Points
+### Step 1: Explain Chain
+- Accepts a topic and learning level.
+- Generates a short explanation.
 
-## 📚 Workflow vs Agent
+### Step 2: Study Chain
+- Receives the explanation from the first chain.
+- Generates exactly three revision points.
 
-A workflow follows predefined steps, whereas an agent
-decides its actions dynamically based on the situation.
+## Technologies Used
+- Python
+- LangChain
+- LCEL
+- Groq LLM
+- VS Code
 
-## ✅ Result
+## Files Created
+- studybuddy/chains.py
+- test_chains.py
+- batch_test.py
+- daily/day04.md
 
-Implemented Explain Chain and Study Chain to generate
-topic explanations and revision points.
+## Key Learning
+Learned how to build reusable AI workflows,
+connect multiple chains and process multiple
+topics using batch processing.
+
+## Project
+StudyBuddy - 14 Days of AI Agents
