@@ -1,71 +1,48 @@
-
-from langchain_core.prompts import ChatPromptTemplate
-from langchain_core.output_parsers import StrOutputParser
-from langchain_core.runnables import RunnableLambda
-
+﻿
 from studybuddy.llm import get_llm
-
-# Initialize the language model
-llm = get_llm()
-
-# Step 1: Explain Chain
-explain_prompt = ChatPromptTemplate.from_messages([
-    (
-        "system",
-        "You are a patient teacher. Explain topics to a {level} learner "
-        "in simple language and under 120 words."
-    ),
-    (
-        "human",
-        "Explain the topic: {topic}"
-    ),
-])
-
-explain_chain = (
-    explain_prompt
-    | llm
-    | StrOutputParser()
-)
-
-# Step 2: Revision Points Prompt
-revision_prompt = ChatPromptTemplate.from_template(
-    "Convert the following explanation into exactly "
-    "3 short and easy revision bullet points:\n\n{text}"
-)
-
-# Complete Study Chain
-study_chain = (
-    explain_chain
-    | RunnableLambda(lambda explanation: {"text": explanation})
-    | revision_prompt
-    | llm
-    | StrOutputParser()
-)
+from studybuddy.schemas import FlashcardSet, QuizSet
 
 
-# Test the chains using three topics
-if __name__ == "__main__":
+# Day 05 - Flashcard Generator
+def make_flashcards(topic):
 
-    topics = [
-        {"level": "college", "topic": "Machine Learning"},
-        {"level": "college", "topic": "Data Science"},
-        {"level": "college", "topic": "Artificial Intelligence"},
-    ]
+    llm = get_llm()
 
-    print("\n===== EXPLAIN CHAIN =====")
+    card_maker = llm.with_structured_output(FlashcardSet)
 
-    explanation = explain_chain.invoke({
-        "level": "school",
-        "topic": "Embeddings"
-    })
+    prompt = f"""
+    Create exactly five beginner-friendly flashcards
+    about {topic}.
 
-    print(explanation)
+    Each flashcard must contain a question and a
+    one-line answer.
+    """
 
-    print("\n===== STUDY CHAIN BATCH OUTPUT =====")
+    result = card_maker.invoke(prompt)
 
-    results = study_chain.batch(topics)
+    return result
 
-    for topic, result in zip(topics, results):
-        print("\nTopic:", topic["topic"])
-        print(result)
-        print("----------------------------")
+
+# Day 05 - Quiz Generator
+def make_quiz(topic):
+
+    llm = get_llm()
+
+    quiz_maker = llm.with_structured_output(QuizSet)
+
+    prompt = f"""
+    Create exactly three beginner-friendly quiz questions
+    about {topic}.
+
+    Each question must contain exactly four options.
+
+    correct_index must identify the correct option:
+    0 = first option
+    1 = second option
+    2 = third option
+    3 = fourth option
+    """
+
+    result = quiz_maker.invoke(prompt)
+
+    return result
