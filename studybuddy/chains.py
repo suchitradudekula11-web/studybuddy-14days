@@ -46,3 +46,29 @@ def make_quiz(topic):
     result = quiz_maker.invoke(prompt)
 
     return result
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+from studybuddy.llm import get_llm
+
+
+def summarise_chain():
+    prompt = ChatPromptTemplate.from_template(
+        """
+        You are StudyBuddy, a friendly AI study assistant.
+
+        Summarise the following study notes in simple English.
+
+        Include:
+        1. A suitable heading.
+        2. Important concepts.
+        3. Key points.
+        4. A short conclusion.
+
+        Study Notes:
+        {text}
+        """
+    )
+
+    chain = prompt | get_llm() | StrOutputParser()
+
+    return chain

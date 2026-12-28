@@ -189,3 +189,28 @@ elif mode == "Flashcards":
         st.info(
             "Enter a topic in the sidebar and click Generate Flashcards."
         )
+from studybuddy.loaders import load_all
+from studybuddy.chains import summarise_chain
+
+st.subheader("📚 Summarise My Notes")
+
+if st.button("Summarise my notes"):
+    with st.spinner("Generating your summary..."):
+        try:
+            docs = load_all("data")
+
+            if not docs:
+                st.warning("No PDF or text files found.")
+            else:
+                text = "\n\n".join(
+                    doc.page_content for doc in docs
+                )
+
+                chain = summarise_chain()
+                summary = chain.invoke({"text": text[:12000]})
+
+                st.success("Summary generated successfully!")
+                st.markdown(summary)
+
+        except Exception as e:
+            st.error(f"Error: {e}")

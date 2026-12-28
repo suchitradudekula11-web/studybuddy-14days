@@ -1,0 +1,11 @@
+Python is a high-level programming language.
+
+Variables are used to store data.
+Python supports different data types such as integers, strings, floats, and booleans.
+
+Conditional statements include if, elif, and else.
+Loops are used to repeat instructions.
+Functions are reusable blocks of code.
+
+Python is widely used in artificial intelligence,
+machine learning, web development, and data science.
