@@ -7,13 +7,15 @@ store = build_index()
 print("\nTotal indexed chunks:", store._collection.count())
 
 # Five questions to test semantic search
+
 questions = [
-    "How are large language models trained?",
-    "What are text embeddings?",
-    "Why is document chunking important?",
-    "How does semantic search work?",
-    "What is the purpose of a vector database?"
+    "What is Python and why is it used?",
+    "How are variables used to store data?",
+    "What data types does Python support?",
+    "How do loops work in Python?",
+    "What are conditional statements in Python?"
 ]
+
 
 print("\n========== FIVE SEMANTIC SEARCH QUESTIONS ==========")
 

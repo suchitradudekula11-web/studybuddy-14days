@@ -3,67 +3,58 @@
 
 ## What I Learned
 
-- Understood vector stores and vector databases.
-- Learned how Chroma stores document chunks and embeddings.
-- Implemented semantic search using Chroma.
-- Learned how to persist a vector database locally.
-- Implemented retrievers using LangChain.
-- Understood the difference between similarity search and MMR.
-- Compared retrieval using k=2 and k=6.
+- Learned about vector stores and vector databases.
+- Stored document chunks and embeddings using Chroma.
+- Implemented semantic search.
+- Learned persistent storage using Chroma.
+- Implemented LangChain retrievers.
+- Compared k=2 and k=6.
+- Compared Similarity Search and MMR.
 
-## Implementation
+## Technologies Used
 
-- Vector Store: Chroma
-- Embedding Model: all-MiniLM-L6-v2
-- Chunk Size: 1000
-- Chunk Overlap: 200
-- Persistence Directory: chroma_db/
+- Python
+- LangChain
+- ChromaDB
+- HuggingFace Embeddings
 
-## Five Semantic Search Questions
+## Semantic Search Questions
 
-1. Question: [Your actual question]
-   - Source: [File name]
-   - Page: [Page number]
-   - Correct: Yes/No
+1. What is Python and why is it used?
+   - Source: python_notes.pdf / python_basics.txt
+   - Correct: [Yes/No]
 
-2. Question: [Your actual question]
-   - Source: [File name]
-   - Page: [Page number]
-   - Correct: Yes/No
+2. How are variables used to store data?
+   - Source: [Actual source]
+   - Correct: [Yes/No]
 
-3. Question: [Your actual question]
-   - Source: [File name]
-   - Page: [Page number]
-   - Correct: Yes/No
+3. What data types does Python support?
+   - Source: [Actual source]
+   - Correct: [Yes/No]
 
-4. Question: [Your actual question]
-   - Source: [File name]
-   - Page: [Page number]
-   - Correct: Yes/No
+4. How do loops work in Python?
+   - Source: [Actual source]
+   - Correct: [Yes/No]
 
-5. Question: [Your actual question]
-   - Source: [File name]
-   - Page: [Page number]
-   - Correct: Yes/No
+5. What are conditional statements in Python?
+   - Source: [Actual source]
+   - Correct: [Yes/No]
 
 ## Comparison
 
 ### k=2
-[Write your observation]
+Returned up to two relevant chunks.
 
 ### k=6
-[Write your observation]
+Returned only two chunks because the database currently contains two chunks.
 
 ### Similarity Search
-[Write your observation]
+Retrieved the closest matching chunks.
 
 ### MMR Search
-[Write your observation]
+Retrieved relevant and diverse chunks.
 
 ## Conclusion
 
-Successfully built a persistent Chroma vector store
-and implemented semantic search for StudyBuddy.
-
-Learned how retrievers find relevant document chunks
-based on meaning rather than exact keyword matching.
+Successfully created a persistent Chroma vector store
+and implemented semantic search for StudyBuddy AI.
